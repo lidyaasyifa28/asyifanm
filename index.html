@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Asyifa Nurmaulidya</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --color-primary: #8B4513; /* SaddleBrown */
+            --color-secondary: #D2B48C; /* Tan */
+            --color-background: #FFF8DC; /* Cornsilk */
+            --color-text: #4A3022; /* Dark Brown */
+            --color-heading: #5C4033; /* Darker Brown */
+            --color-link: #A0522D; /* Sienna */
+            --color-accent: #CD853F; /* Peru */
+            --color-card-bg: rgba(255, 255, 255, 0.7); /* Light transparent white */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--color-text);
+            background-color: var(--color-background);
+            background: linear-gradient(135deg, var(--color-background), var(--color-secondary));
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 2rem;
+            overflow: hidden;
+        }
+
+        /* --- Header & Navbar --- */
+        .header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo a {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--color-heading);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex-direction: column;
+            padding-top: 5rem;
+        }
+
+        .hero-content {
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        .hero-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--color-primary);
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--color-heading);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h2 {
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: var(--color-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-style: italic;
+            color: var(--color-primary);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--color-primary);
+            color: white;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .cta-button:hover {
+            background: var(--color-link);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* --- General Sections --- */
+        .section {
+            padding: 6rem 0;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--color-heading);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: var(--color-primary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* --- About Section --- */
+        .about-content {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .skill-badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .badge {
+            background: var(--color-accent);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* --- Contact Section --- */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--color-text);
+        }
+
+        .contact-item a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--color-link);
+        }
+
+        /* --- Footer --- */
+        .footer {
+            text-align: center;
+            padding: 2rem 0;
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .footer p {
+            color: var(--color-text);
+            font-size: 0.9rem;
+        }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding-bottom: 0.5rem;
+            }
+
+            .logo {
+                margin-bottom: 1rem;
+            }
+
+            .nav-links {
+                justify-content: center;
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+
+            .nav-links li {
+                margin: 0 0.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero h2 {
+                font-size: 1rem;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+            }
+
+            .section {
+                padding: 4rem 0;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="#">Asyifa</a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#tentang">Tentang</a></li>
+                    <li><a href="#projek">Projek</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero" class="hero">
+        <div class="container hero-content">
+            <img class="hero-img" src="https://photos.google.com/share/AF1QipOO1jKP1TMND86HWv8IEths2xG2CZRoy42TZRf6jFCuReqbEwDWztG4_rymRzy4tQ/photo/AF1QipMCSfjcG7mERhR2GDDdpciGF4FRWsZkDNJkfI-d?key=TE4tVThvcmdWRkRNdm5mYkhYSWV5c2xJM1E1ZFlR.png" alt="Foto Profil Asyifa">
+            <h1>Asyifa Nurmaulidya</h1>
+            <h2>Pelajar | UI/UX Designer & Front-End Developer</h2>
+            <p>Menciptakan pengalaman digital yang intuitif dan memukau.</p>
+            <a href="#projek" class="cta-button">Lihat Projek Saya</a>
+        </div>
+    </section>
+
+    <section id="tentang" class="section">
+        <div class="container about-content">
+            <h2 class="section-title">Tentang Saya</h2>
+            <p>
+                Halo! Nama saya Asyifa Nurmaulidya, seorang pelajar yang bersemangat dalam dunia Front-End Development. Saya percaya bahwa desain yang baik bukan hanya tentang estetika, tetapi juga tentang fungsionalitas dan empati terhadap pengguna. Saat ini, saya fokus memperdalam skill dalam membangun antarmuka web yang responsif, modern, dan tentunya menarik.
+            </p>
+            <div class="skill-badges">
+                <span class="badge">HTML</span>
+                <span class="badge">CSS</span>
+                <span class="badge">JavaScript</span>
+              
+            </div>
+        </div>
+    </section>
+
+    <section id="projek" class="section">
+        <div class="container">
+            <h2 class="section-title">Projek Saya</h2>
+            <p>Bagian ini akan menampilkan portofolio proyek-proyek yang telah saya kerjakan.</p>
+            <img src="https://photos.app.goo.gl/JATHj39GNuv3BA9y6" alt="google photos" />
+            </div>
+    </section>
+
+    <section id="kontak" class="section">
+        <div class="container">
+            <h2 class="section-title">Hubungi Saya</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span style="font-size: 1.5rem;">&#x1F4E7;</span> Email: <a href="mailto:asyifanm.28@gmail.com">asyifanm.28@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <span style="font-size: 1.5rem;">&#x2709;</span> WhatsApp: <a href="https://wa.me/6287798966715" target="_blank">+62 87798966715</a>
+                </div>
+                <div class="contact-item">
+                    <span style="font-size: 1.5rem;">&#x1F4F8;</span> Instagram: <a href="https://www.instagram.com/lidya.syifanm" target="_blank">@lidya.syifanm</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Asyifa Nurmaulidya. Dibuat dengan sepenuh hati.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
